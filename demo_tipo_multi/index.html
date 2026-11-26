@@ -1,0 +1,3825 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrián Vocos | Multiteatro, Producciones & Cartelera Oficial</title>
+  <meta name="description"
+    content="Plataforma oficial de espectáculos y cartelera teatral de Adrián Vocos. Temporada Carlos Paz, La Comedia San Francisco, Nuestra Sala y Estudio de Formación. Compra directa en Platea VIP.">
+
+  <!-- Tipografías: Plus Jakarta Sans (Corporativa) + Space Grotesk (Titulares) + JetBrains Mono (Boletería) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y PALETA DE COLOR: EDITORIAL CORPORATIVO / MULTITEATRO
+       ========================================================================== */
+    :root {
+      --bg-dark: #0A0B0E;
+      --bg-surface: #12141B;
+      --bg-surface-elevated: #1B1E28;
+      --bg-surface-hover: #242937;
+
+      --red-brand: #D91424;
+      --red-brand-hover: #B80F1D;
+      --red-brand-soft: rgba(217, 20, 36, 0.12);
+
+      --gold-accent: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.15);
+
+      --platea-vip: #0077CC;
+      --platea-vip-dark: #005FA3;
+
+      --text-main: #FFFFFF;
+      --text-secondary: #A0AEC0;
+      --text-muted: #6B7280;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.16);
+      --border-red: rgba(217, 20, 36, 0.5);
+
+      --font-brand: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+
+      --transition-fast: 0.18s ease;
+      --transition-normal: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Reset y Base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3.5vw, 44px);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       BARRA DE VERSIÓN / NAVEGACIÓN ENTRE DEMOS
+       ========================================================================== */
+    .top-edition-bar {
+      background: #060709;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .top-edition-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .edition-tag {
+      color: var(--red-brand);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edition-tag::before {
+      content: '●';
+      font-size: 0.65rem;
+      animation: pulse-red 2s infinite;
+    }
+
+    @keyframes pulse-red {
+      0% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    .edition-links {
+      display: flex;
+      gap: 14px;
+      color: var(--text-secondary);
+    }
+
+    .edition-links a:hover {
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       HEADER CORPORATIVO OSCURO CON BLUR AL SCROLL Y ROJO INSTITUCIONAL
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 11, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid transparent;
+      padding: 16px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      transition: background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        backdrop-filter 0.35s ease,
+        -webkit-backdrop-filter 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        padding 0.35s ease;
+    }
+
+    /* Estado de Header al hacer Scroll Down (Blur profundo & Resplandor) */
+    .site-header.is-scrolled {
+      background: rgba(10, 11, 14, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--red-brand);
+      padding: 11px 0;
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.85), 0 3px 12px rgba(217, 20, 36, 0.22);
+    }
+
+    .header-layout {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: var(--red-brand);
+      color: #FFFFFF;
+      font-family: var(--font-brand);
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-brand);
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Selector de Plazas / Sedes */
+    .venue-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .venue-picker label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .venue-select {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .venue-select option {
+      background: var(--bg-surface);
+      color: #FFFFFF;
+    }
+
+    /* Navegación Principal */
+    .site-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      scroll-target-group: auto;
+    }
+
+    .nav-btn-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 2px;
+      letter-spacing: -0.01em;
+      transition: color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Subrayado Rojo Institucional con Expansión desde el Centro (Opción A) */
+    .nav-btn-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background-color: var(--red-brand);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+
+    /* Micro-elevación e iluminación al hacer Hover */
+    .nav-btn-link:hover {
+      color: #FFFFFF;
+      transform: translateY(-1.5px);
+    }
+
+    .nav-btn-link:hover::after {
+      transform: scaleX(0.7);
+      opacity: 0.85;
+      box-shadow: 0 2px 8px rgba(217, 20, 36, 0.45);
+    }
+
+    /* Estado Activo / Seleccionado (Scrollspy y Selección Activa) */
+    .nav-btn-link:is(:target-current, .active, [aria-current="page"], [aria-current="true"]) {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-btn-link:is(:target-current, .active, [aria-current="page"], [aria-current="true"])::after {
+      transform: scaleX(1);
+      opacity: 1;
+      background-color: var(--red-brand);
+      box-shadow: 0 2px 10px rgba(217, 20, 36, 0.65), 0 0 5px rgba(217, 20, 36, 0.4);
+    }
+
+    .nav-btn-link:focus-visible {
+      outline: 2px solid var(--red-brand);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-header-platea {
+      background: var(--platea-vip);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--platea-vip);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-header-platea:hover {
+      background: var(--platea-vip-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-header-platea:focus-visible {
+      outline: 2px solid var(--platea-vip);
+      outline-offset: 3px;
+    }
+
+    /* Botón Hamburguesa Responsive para Mobile */
+    .mobile-menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 9px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--red-brand);
+    }
+
+    .mobile-menu-toggle:focus-visible {
+      outline: 2px solid var(--red-brand);
+      outline-offset: 2px;
+    }
+
+    .hamburger-bar {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: #FFFFFF;
+      border-radius: 2px;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.2s ease;
+    }
+
+    .mobile-menu-toggle.is-active .hamburger-bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.is-active .hamburger-bar:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .mobile-menu-toggle.is-active .hamburger-bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Scroll Margin para sincronización fluida de secciones y cabecera fija */
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
+    /* Reglas Responsive para Navegación Móvil */
+    @media (max-width: 1080px) {
+      .mobile-menu-toggle {
+        display: flex;
+      }
+
+      .main-nav {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(10, 11, 14, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 2px solid var(--red-brand);
+        border-top: 1px solid var(--border-medium);
+        padding: 16px 20px 22px 20px;
+        gap: 6px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease,
+          transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0.25s;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+      }
+
+      .main-nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .main-nav li {
+        width: 100%;
+      }
+
+      .main-nav .nav-btn-link {
+        display: flex;
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 1rem;
+        border-radius: var(--radius-sm);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        min-height: 44px;
+      }
+
+      .main-nav .nav-btn-link:hover,
+      .main-nav .nav-btn-link:is(:target-current, .active, [aria-current="page"]) {
+        background: rgba(217, 20, 36, 0.14);
+        color: #FFFFFF;
+        padding-left: 20px;
+        transform: none;
+      }
+
+      .main-nav .nav-btn-link::after {
+        left: 0;
+        bottom: 0;
+        top: 0;
+        width: 4px;
+        height: 100%;
+        border-radius: 0 2px 2px 0;
+        transform-origin: left center;
+        transform: scaleY(0);
+      }
+
+      .main-nav .nav-btn-link:hover::after {
+        transform: scaleY(0.7);
+      }
+
+      .main-nav .nav-btn-link:is(:target-current, .active, [aria-current="page"])::after {
+        transform: scaleY(1);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .btn-platea-text {
+        display: none;
+      }
+
+      .btn-header-platea {
+        padding: 8px 10px;
+      }
+
+      .brand-title {
+        font-size: 1.15rem;
+      }
+
+      .brand-sub {
+        font-size: 0.62rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .site-header,
+      .nav-btn-link,
+      .nav-btn-link::after,
+      .hamburger-bar,
+      .main-nav {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       SECCIÓN 1: HERO SLIDER PRINCIPAL (PANORÁMICO, FADE, KEN BURNS) - id="destacadas"
+       ========================================================================== */
+    .hero-slider-section {
+      position: relative;
+      background: #060709;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 20px 0 30px;
+      overflow: hidden;
+    }
+
+    .hero-slider-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(480px, 64vh, 620px);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      background: #000000;
+    }
+
+    /* Slides con transición Fade */
+    .hero-slide-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease-in-out;
+      z-index: 1;
+    }
+
+    .hero-slide-item.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Efecto Ken Burns sobre la imagen */
+    .hero-slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1);
+      transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .hero-slide-item.active .hero-slide-bg {
+      transform: scale(1.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide-item.active .hero-slide-bg {
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Overlay degradado cinematográfico para máxima legibilidad */
+    .hero-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(8, 9, 12, 0.96) 0%, rgba(8, 9, 12, 0.6) 45%, rgba(0, 0, 0, 0.2) 100%),
+        linear-gradient(90deg, rgba(8, 9, 12, 0.8) 0%, transparent 60%);
+      z-index: 2;
+    }
+
+    /* Contenido de la diapositiva en la zona inferior izquierda */
+    .hero-slide-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: clamp(28px, 4.5vw, 56px);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 860px;
+    }
+
+    .hero-slide-item.active .hero-slide-content {
+      animation: fadeInUp 0.5s ease both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge-tag {
+      background: var(--red-brand);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-title-main {
+      font-family: var(--font-brand);
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-description {
+      color: #D1D5DB;
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      line-height: 1.5;
+      max-width: 680px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-btn-action {
+      background: var(--red-brand);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-fast);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 20px rgba(217, 20, 36, 0.4);
+    }
+
+    .hero-btn-action:hover {
+      background: var(--red-brand-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Controles Prev / Next flotantes */
+    .hero-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      background: rgba(10, 11, 14, 0.75);
+      border: 1px solid var(--border-medium);
+      color: #FFFFFF;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-nav-arrow:hover {
+      background: var(--red-brand);
+      border-color: var(--red-brand);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .hero-nav-arrow.prev {
+      left: 16px;
+    }
+
+    .hero-nav-arrow.next {
+      right: 16px;
+    }
+
+    /* Indicadores inferiores (Dots) */
+    .hero-dots-nav {
+      position: absolute;
+      bottom: 18px;
+      right: 24px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-dot-btn {
+      width: 28px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .hero-dot-btn[aria-current="true"] {
+      background: var(--red-brand);
+      width: 44px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-slider-viewport {
+        height: 480px;
+      }
+
+      .hero-nav-arrow {
+        display: none;
+      }
+
+      .hero-dots-nav {
+        left: 20px;
+        right: auto;
+        bottom: 12px;
+      }
+
+      .hero-slide-content {
+        padding: 24px 20px 40px;
+      }
+    }
+
+    /* ==========================================================================
+       SECCIÓN 2: CARTELERA OFICIAL CON SUBSECCIONES & CARRUSELES HORIZONTALES
+       Imágenes Panorámicas (1200:628) - Sin efectos holográficos
+       ========================================================================== */
+    .cartelera-section {
+      padding: 60px 0 75px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-dark);
+    }
+
+    .cartelera-main-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--red-brand);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-headline {
+      font-family: var(--font-brand);
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    /* Subsecciones de Cartelera */
+    .cartelera-subgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .cartelera-subgroup:last-child {
+      margin-bottom: 0;
+    }
+
+    .subgroup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .subgroup-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .subgroup-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subgroup-awards-bio {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gold-accent);
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .subgroup-headline {
+      font-family: var(--font-brand);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .subgroup-counter {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .subgroup-nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-arrow-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .carousel-arrow-btn:hover {
+      background: var(--red-brand);
+      border-color: var(--red-brand);
+      transform: scale(1.08);
+    }
+
+    .carousel-arrow-btn:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    /* Track horizontal nativo con scroll-snap */
+    .subgroup-carousel-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 10px 10px 18px;
+      margin-inline: -10px;
+      touch-action: manipulation;
+    }
+
+    .subgroup-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .subgroup-carousel-track {
+        scroll-behavior: smooth;
+      }
+    }
+
+    /* ==========================================================================
+       TARJETAS PANORÁMICAS DE OBRA (Aspect Ratio 1200:628 / Multiteatro Style)
+       Sin efectos holográficos · Efecto hover scale suave
+       ========================================================================== */
+    .obra-card-panoramic {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 clamp(320px, 31vw, 420px);
+      scroll-snap-align: start;
+      cursor: pointer;
+      transition: transform var(--transition-normal),
+        box-shadow var(--transition-normal),
+        border-color var(--transition-normal);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .obra-card-panoramic:hover {
+      transform: scale(1.03);
+      border-color: var(--red-brand);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Evitar recorte del borde y sombra en la primera y última tarjeta */
+    .subgroup-carousel-track .obra-card-panoramic:first-child:hover {
+      transform-origin: left center;
+    }
+
+    .subgroup-carousel-track .obra-card-panoramic:last-child:hover {
+      transform-origin: right center;
+    }
+
+    /* Imagen Panorámica con relación de aspecto 1200:628 */
+    .obra-panoramic-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1200 / 628;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .obra-panoramic-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transition: transform 0.4s ease;
+      filter: contrast(1.04);
+    }
+
+    .obra-card-panoramic:hover .obra-panoramic-img {
+      transform: scale(1.05);
+    }
+
+    .obra-panoramic-gradient {
+      position: absolute;
+      height: 60%;
+      background: linear-gradient(0deg, rgba(10, 11, 14, 0.95) 0%, rgba(10, 11, 14, 0.4) 60%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .obra-tag-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 11, 14, 0.9);
+      border: 1px solid var(--border-medium);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      z-index: 2;
+    }
+
+    .obra-body-clean {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+      justify-content: space-between;
+      background: var(--bg-surface);
+    }
+
+    .obra-title-text {
+      font-family: var(--font-brand);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .obra-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .obra-actions-bar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: stretch;
+      margin-top: 4px;
+    }
+
+    .btn-card-more {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-card-more:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #FFFFFF;
+    }
+
+    .btn-card-platea {
+      background: var(--platea-vip);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--platea-vip);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-card-platea:hover {
+      background: var(--platea-vip-dark);
+    }
+
+    /* ==========================================================================
+       SECCIÓN 3: BLOQUES DE CONTENIDO DESTACADO / PROMOCIONALES (ESTILO CLUB MULTI)
+       ========================================================================== */
+    .featured-content-section {
+      padding: 70px 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .featured-grid-composition {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Bloque 1: Club / Comunidad (Banner horizontal) */
+    .club-banner-box {
+      background: linear-gradient(135deg, #1C0508 0%, #171922 55%, #0D0E12 100%);
+      border: 1px solid var(--red-brand);
+      border-radius: var(--radius-lg);
+      padding: 38px 42px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(217, 20, 36, 0.15);
+    }
+
+    .club-banner-box::before {
+      content: '✦';
+      position: absolute;
+      top: -30px;
+      right: -20px;
+      font-size: 150px;
+      color: rgba(217, 20, 36, 0.05);
+      pointer-events: none;
+      font-family: serif;
+    }
+
+    .club-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .club-headline {
+      font-family: var(--font-brand);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: #FFFFFF;
+    }
+
+    .club-headline span {
+      color: var(--red-brand);
+    }
+
+    .club-text-lead {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .club-action-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-club-main {
+      background: var(--red-brand);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-club-main:hover {
+      background: var(--red-brand-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Bloque 2: Estudio de Formación (Dos columnas alternadas) */
+    .formation-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+    }
+
+    .formation-photo-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border-medium);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+    }
+
+    .formation-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .formation-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .level-pills-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .club-banner-box {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+
+      .formation-two-col {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+      }
+    }
+
+    /* ==========================================================================
+       SECCIÓN 5: TEATROS / SALAS (Galería Cuadrada 1:1 / Multiteatro Style)
+       ========================================================================== */
+    .theaters-section {
+      padding: 70px 0;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .theaters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .theater-card-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform var(--transition-normal), border-color var(--transition-normal);
+      background: #000;
+    }
+
+    .theater-card-item:hover {
+      transform: scale(1.04);
+      border-color: var(--gold-accent);
+    }
+
+    .theater-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      filter: brightness(0.9);
+    }
+
+    .theater-card-item:hover .theater-img {
+      transform: scale(1.06);
+      filter: brightness(1);
+    }
+
+    .theater-overlay-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px 14px;
+      background: linear-gradient(0deg, rgba(8, 9, 12, 0.95) 0%, rgba(8, 9, 12, 0.6) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 2;
+    }
+
+    .theater-name {
+      font-family: var(--font-brand);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .theater-city {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gold-accent);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1024px) {
+      .theaters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .theaters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       SECCIÓN 6: OPINIÓN / NOTICIAS / ARTÍCULOS / PREMIOS (Estilo Rottemberg)
+       ========================================================================== */
+    .opinion-section {
+      padding: 70px 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .opinion-layout {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .opinion-header-center {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .opinion-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--border-medium);
+      border-bottom: 1px solid var(--border-medium);
+    }
+
+    .opinion-item-row {
+      padding: 20px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      transition: background var(--transition-fast), padding-left var(--transition-fast);
+    }
+
+    .opinion-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .opinion-item-row:hover {
+      background: var(--bg-surface-elevated);
+      padding-left: 20px;
+    }
+
+    .opinion-item-title {
+      font-family: var(--font-brand);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .opinion-item-row:hover .opinion-item-title {
+      color: var(--gold-accent);
+    }
+
+    .opinion-item-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-transform: capitalize;
+    }
+
+    .opinion-footer-btn-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .btn-opinion-all {
+      background: transparent;
+      border: 1px solid var(--border-medium);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 26px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-opinion-all:hover {
+      background: var(--red-brand);
+      border-color: var(--red-brand);
+    }
+
+    /* ==========================================================================
+       SECCIÓN 7: REDES SOCIALES (Estilo Multiteatro)
+       ========================================================================== */
+    .social-section {
+      padding: 55px 0;
+      background: #08090C;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .social-section-title {
+      font-family: var(--font-brand);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .social-icons-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .social-icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .social-icon-btn:hover {
+      background: var(--red-brand);
+      border-color: var(--red-brand);
+      transform: translateY(-3px) scale(1.08);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       SECCIÓN 8: BLOQUE INSTITUCIONAL (Estilo Multiteatro Marca Registrada)
+       ========================================================================== */
+    .institutional-section {
+      padding: 70px 0;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .institutional-box {
+      max-width: 840px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .inst-badge-logo {
+      font-family: var(--font-brand);
+      font-weight: 800;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .inst-badge-logo span {
+      color: var(--red-brand);
+    }
+
+    .institutional-text {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .institutional-text strong {
+      color: #FFFFFF;
+    }
+
+    .btn-inst-more {
+      background: transparent;
+      border: 1px solid var(--border-medium);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 24px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-inst-more:hover {
+      background: var(--bg-surface-elevated);
+      border-color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       SECCIÓN 9: ENLACES DE INTERÉS (Navegación Institucional Secundaria)
+       ========================================================================== */
+    .quick-links-section {
+      padding: 60px 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 40px;
+      max-width: 940px;
+      margin: 20px auto 0;
+    }
+
+    .quick-link-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .quick-link-item:hover {
+      color: #FFFFFF;
+      border-color: var(--red-brand);
+      background: var(--bg-surface-elevated);
+      transform: translateX(4px);
+    }
+
+    .quick-link-chevron {
+      color: var(--red-brand);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .quick-links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       06. FOOTER INSTITUCIONAL CORPORATIVO (Preservado)
+       ========================================================================== */
+    .site-footer {
+      background: #060709;
+      padding: 60px 0 30px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 0.8fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-brand);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links-list a:hover {
+      color: var(--red-brand);
+    }
+
+    .footer-bottom-bar {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODALES DIALOG ACCESIBLES (<dialog> según Modern Web Guidance)
+       ========================================================================== */
+    dialog.app-modal-dialog {
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      max-width: 860px;
+      width: 92vw;
+      max-height: 90vh;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+      margin: auto;
+    }
+
+    dialog.app-modal-dialog::backdrop {
+      background: rgba(8, 9, 12, 0.88);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-dialog-inner {
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-dialog-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(18, 20, 27, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--red-brand);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .modal-dialog-close {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      touch-action: manipulation;
+    }
+
+    .modal-dialog-close:hover {
+      background: var(--red-brand);
+      border-color: var(--red-brand);
+      color: #FFFFFF;
+    }
+
+    .modal-dialog-body {
+      padding: 24px 28px 30px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+    }
+
+    .modal-poster-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-poster-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 2 / 3;
+      border: 1px solid var(--border-medium);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      background: #000;
+    }
+
+    .modal-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-quick-meta {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-play-title {
+      font-family: var(--font-brand);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .modal-play-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--gold-accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-synopsis-text {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .modal-meta-item strong {
+      color: #FFFFFF;
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+    }
+
+    .modal-meta-item span {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+
+    .modal-box-boleteria {
+      background: rgba(0, 119, 204, 0.08);
+      border: 1px solid rgba(0, 119, 204, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    /* Modal Platea VIP Confirmación */
+    dialog.platea-modal-dialog {
+      border: 1px solid var(--border-red);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      max-width: 500px;
+      width: 90vw;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      margin: auto;
+    }
+
+    dialog.platea-modal-dialog::backdrop {
+      background: rgba(8, 9, 12, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 768px) {
+      .modal-dialog-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .modal-poster-wrap {
+        height: 260px;
+        aspect-ratio: auto;
+      }
+
+      .modal-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       HEADER CORPORATIVO OSCURO CON ROJO INSTITUCIONAL (Preservado)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-layout">
+      <!-- Marca -->
+      <a href="#inicio" class="brand-wrap">
+        <div class="brand-info">
+          <span class="brand-title">ADRIÁN VOCOS</span>
+          <span class="brand-sub">Producciones & Multiteatro</span>
+        </div>
+      </a>
+
+      <!-- Selector de Plazas / Sedes -->
+      <!-- <div class="venue-picker">
+        <label for="venueSelectHeader">Sede:</label>
+        <select id="venueSelectHeader" class="venue-select" onchange="filterCarteleraSubgroup(this.value)">
+          <option value="todas">Todas las Plazas</option>
+          <option value="carlospaz">Temporada Carlos Paz</option>
+          <option value="sanfrancisco">San Francisco (Nuestra Sala)</option>
+          <option value="gira">En Gira Provincial</option>
+        </select>
+      </div> -->
+
+      <!-- Navegación Principal -->
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul class="main-nav" id="mainNav">
+          <li><a href="#destacadas" class="nav-btn-link">Estrenos</a></li>
+          <li><a href="#cartelera" class="nav-btn-link">Cartelera</a></li>
+          <li><a href="#teatros" class="nav-btn-link">Nuestros Teatros</a></li>
+          <li><a href="#opinion" class="nav-btn-link">Opinión</a></li>
+          <li><a href="#institucional" class="nav-btn-link">Institucional</a></li>
+        </ul>
+      </nav>
+
+      <!-- Acción Rápida Boletería & Toggle Menú Mobile -->
+      <div class="header-actions">
+        <button type="button" class="btn-header-platea"
+          onclick="openPlateaModal('Cartelera General', 'Platea VIP Oficial')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+          <span class="btn-platea-text">Boletería Platea VIP</span>
+        </button>
+
+        <!-- Botón Hamburguesa Responsive -->
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false"
+          aria-controls="mainNav" aria-label="Abrir menú de navegación">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN: REDISEÑO COMPLETO CON ARQUITECTURA & COMPOSICIÓN MULTITEATRO
+       ======================================================================== -->
+  <main id="inicio">
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 1: HERO SLIDER PRINCIPAL - id="destacadas"
+         (Panorámico, Fade, Ken Burns, Autoplay 5s, Textos inferiores izq)
+         ---------------------------------------------------------------------- -->
+    <section id="destacadas" class="hero-slider-section" aria-roledescription="carousel"
+      aria-label="Obras Destacadas de la Temporada">
+      <div class="container">
+        <div class="hero-slider-viewport" id="heroViewport">
+
+          <!-- Botones Flotantes Prev / Next -->
+          <button type="button" class="hero-nav-arrow prev" aria-label="Obra anterior" onclick="changeHeroSlide(-1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button type="button" class="hero-nav-arrow next" aria-label="Obra siguiente" onclick="changeHeroSlide(1)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+
+          <!-- Slides Container (Inyectado dinámicamente desde HERO_SLIDES_DATA) -->
+          <div id="heroSlidesWrapper"></div>
+
+          <!-- Indicadores de puntos (Dots) -->
+          <div class="hero-dots-nav" id="heroDotsNav" aria-label="Seleccionar diapositiva de obra"></div>
+
+          <!-- Región viva accesible para lectores de pantalla -->
+          <p class="visually-hidden" id="heroStatusRegion" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 2: CARTELERA OFICIAL CON SUBSECCIONES & CARRUSELES HORIZONTALES
+         (Tarjetas Panorámicas 1200:628, Scale Hover, Sin Efecto Holográfico)
+         ---------------------------------------------------------------------- -->
+    <section id="cartelera" class="cartelera-section">
+      <div class="container">
+
+        <div class="cartelera-main-head">
+          <div class="section-title-wrap">
+            <span class="section-tag">[ PROGRAMACIÓN OFICIAL ]</span>
+            <h2 class="section-headline">Cartelera de Espectáculos</h2>
+          </div>
+        </div>
+
+        <!-- SUBSECCIÓN 1: TEMPORADA CARLOS PAZ -->
+        <div class="cartelera-subgroup" id="subgroup-carlospaz">
+          <div class="subgroup-header">
+            <div class="subgroup-title-group">
+              <div class="subgroup-title-row">
+                <h3 class="subgroup-headline">Temporada Carlos Paz</h3>
+                <span class="subgroup-counter">2 OBRAS EN CARTEL</span>
+              </div>
+            </div>
+            <div class="subgroup-nav-btns">
+              <button type="button" class="carousel-arrow-btn" aria-label="Anterior en Carlos Paz"
+                onclick="scrollCarousel('track-carlospaz', -1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="carousel-arrow-btn" aria-label="Siguiente en Carlos Paz"
+                onclick="scrollCarousel('track-carlospaz', 1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="subgroup-carousel-track" id="track-carlospaz" tabindex="0">
+            <!-- Card: Votemos -->
+            <article class="obra-card-panoramic" onclick="openPlayDetails('votemos')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/flyers/carlos_paz_votemos_cartelera2027.jpg" alt="Votemos"
+                  class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Votemos</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('votemos')">+ Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Votemos', 'Teatro Candilejas')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: Misery -->
+            <article class="obra-card-panoramic" onclick="openPlayDetails('misery')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/flyers/san_francisco_misery-king_1104.jpg" alt="Misery (Stephen King)"
+                  class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Misery (Stephen King)</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('misery')">+ Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Misery', 'Teatro Candilejas')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: Noche de Gala Carlos Paz -->
+            <!-- <article class="obra-card-panoramic" onclick="openPlayDetails('gala-carlospaz')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/awards/adrian-teatro-premio.jpg" alt="Noche de Gala Carlos Paz"
+                  class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Noche de Gala Carlos Paz</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('gala-carlospaz')">+
+                    Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Noche de Gala Carlos Paz', 'Teatro Candilejas')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article> -->
+          </div>
+        </div>
+
+        <!-- SUBSECCIÓN 2: LA COMEDIA EN SAN FRANCISCO -->
+        <div class="cartelera-subgroup" id="subgroup-sanfrancisco">
+          <div class="subgroup-header">
+            <div class="subgroup-title-group">
+              <div class="subgroup-title-row">
+                <h3 class="subgroup-headline">La Comedia en San Francisco</h3>
+                <span class="subgroup-counter">3 OBRAS EN CARTEL</span>
+              </div>
+              <!-- <p class="subgroup-awards-bio">
+                Compañía teatral independiente · Dir. @adrianvocos · 🏆6 Premios Carlos · 12 Estrellas Concert · 5
+                Grandes del teatro
+              </p> -->
+            </div>
+            <div class="subgroup-nav-btns">
+              <button type="button" class="carousel-arrow-btn" aria-label="Anterior en San Francisco"
+                onclick="scrollCarousel('track-sanfrancisco', -1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="carousel-arrow-btn" aria-label="Siguiente en San Francisco"
+                onclick="scrollCarousel('track-sanfrancisco', 1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="subgroup-carousel-track" id="track-sanfrancisco" tabindex="0">
+            <!-- Card: Rebelión Otoñal -->
+            <article class="obra-card-panoramic" onclick="openPlayDetails('rebelion-otonal')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/flyers/san_francisco_rebelion_2911.jpg" alt="Rebelión Otoñal"
+                  class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Rebelión Otoñal</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('rebelion-otonal')">+
+                    Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Rebelión Otoñal', 'Nuestra Sala San Francisco')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: Sueño de una Noche de Verano -->
+            <article class="obra-card-panoramic" onclick="openPlayDetails('suenio-verano')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/flyers/san_francisco_sueniodeunanochedeverano_1612.jpg"
+                  alt="Sueño de una Noche de Verano" class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Sueño de una Noche de Verano</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('suenio-verano')">+ Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Sueño de una Noche de Verano', 'Nuestra Sala San Francisco')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: Academia FEM -->
+            <article class="obra-card-panoramic" onclick="openPlayDetails('academia-fem')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/flyers/san_francisco_academiaFEM_1312.jpg" alt="Academia FEM"
+                  class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Academia FEM</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('academia-fem')">+ Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Academia FEM', 'Nuestra Sala San Francisco')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SUBSECCIÓN 3: GIRA PROVINCIAL Y NACIONAL -->
+        <div class="cartelera-subgroup" id="subgroup-gira">
+          <div class="subgroup-header">
+            <div class="subgroup-title-group">
+              <div class="subgroup-title-row">
+                <h3 class="subgroup-headline">Gira Provincial y Nacional</h3>
+                <span class="subgroup-counter">2 CIRCUITOS ACTIVOS</span>
+              </div>
+            </div>
+            <div class="subgroup-nav-btns">
+              <button type="button" class="carousel-arrow-btn" aria-label="Anterior en Giras"
+                onclick="scrollCarousel('track-gira', -1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="carousel-arrow-btn" aria-label="Siguiente en Giras"
+                onclick="scrollCarousel('track-gira', 1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="subgroup-carousel-track" id="track-gira" tabindex="0">
+            <!-- Card: Giras & Festivales -->
+            <article class="obra-card-panoramic" onclick="openPlayDetails('gira-festivales')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/theaters/adrian-teatro-lleno.jpg" alt="La Comedia San Francisco en Gira"
+                  class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Giras & Festivales de Verano</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('gira-festivales')">+
+                    Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Giras y Festivales de Verano', 'Teatro Real Córdoba')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: Ciclo Egresados Estudio Vocos -->
+            <article class="obra-card-panoramic" onclick="openPlayDetails('muestra-estudio')">
+              <div class="obra-panoramic-wrap">
+                <img src="resources/images/plays/adrian-teatro-direccion.jpg" alt="Ciclo Egresados Estudio Vocos"
+                  class="obra-panoramic-img" loading="lazy">
+                <div class="obra-panoramic-gradient"></div>
+              </div>
+              <div class="obra-body-clean">
+                <h4 class="obra-title-text">Ciclo Egresados Estudio Vocos</h4>
+                <div class="obra-actions-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-card-more" onclick="openPlayDetails('muestra-estudio')">+
+                    Info</button>
+                  <button type="button" class="btn-card-platea"
+                    onclick="openPlateaModal('Ciclo Egresados Estudio Vocos', 'Nuestra Sala San Francisco')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <line x1="2" y1="10" x2="22" y2="10" />
+                    </svg>
+                    Platea VIP
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 3: BLOQUES DE CONTENIDO DESTACADO (Estilo Club Multi & Estudio)
+         ---------------------------------------------------------------------- -->
+    <section id="destacados" class="featured-content-section">
+      <div class="container featured-grid-composition">
+
+        <!-- Bloque 1: Club / Comunidad de Espectadores (Banner interactivo de conversión) -->
+        <div class="club-banner-box">
+          <div class="club-info-col">
+            <div
+              style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--gold-accent); text-transform: uppercase; font-weight: 700;">
+              <span>✦ COMUNIDAD TEATRAL ADRIÁN VOCOS</span>
+            </div>
+            <h3 class="club-headline">
+              Viví el teatro desde adentro: <span>beneficios y estrenos exclusivos</span>.
+            </h3>
+            <p class="club-text-lead">
+              Sumate a nuestra red oficial de espectadores. Accedé a beneficios directos: ubicaciones preferenciales en
+              Platea VIP, promociones 2x1 en funciones seleccionadas, invitaciones a ensayos generales abiertos y
+              encuentros íntimos con los directores y protagonistas.
+            </p>
+          </div>
+          <div class="club-action-box">
+            <div
+              style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase;">
+              ACCESO SIN COSTO
+            </div>
+            <div style="font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">
+              Comunidad de Espectadores
+            </div>
+            <button type="button" class="btn-club-main" onclick="openCommunityModal()">
+              Más Información
+            </button>
+          </div>
+        </div>
+
+        <!-- Bloque 2: Estudio de Formación Actoral (Dos columnas dinámicas - Minimalista) -->
+        <div class="formation-two-col" id="formacion">
+          <div class="formation-photo-wrap">
+            <img src="resources/images/plays/adrian-teatro-direccion.jpg"
+              alt="Ensayos en el Estudio de Actuación Adrián Vocos" class="formation-photo" loading="lazy">
+          </div>
+          <div class="formation-content">
+            <div
+              style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold-accent); text-transform: uppercase; font-weight: 700;">
+              [ EL SEMILLERO DE ACTORES ]
+            </div>
+            <h3
+              style="font-family: var(--font-brand); font-size: 1.85rem; font-weight: 800; color: #FFFFFF; line-height: 1.15;">
+              "El teatro se aprende haciéndolo."
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+              Formarte con un director en actividad es aprender el teatro desde la experiencia, el escenario y el trabajo con actores.
+            </p>
+            <div class="level-pills-row">
+              <span class="level-pill">Niños</span>
+              <span class="level-pill">Pre y adolescentes</span>
+              <span class="level-pill">Adultos (con o sin experiencia)</span>
+            </div>
+            <div>
+              <button type="button" class="btn-card-more" onclick="openFormationModal()"
+                style="display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface-elevated); padding: 10px 20px; font-weight: 700; cursor: pointer;">
+                + Info de Clases & Inscripción ›
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 5: TEATROS / SALAS (Galería Cuadrada 1:1 / Multiteatro Style)
+         ---------------------------------------------------------------------- -->
+    <section id="teatros" class="theaters-section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-tag">[ NUESTRAS SEDES & ESTABLECIMIENTOS ]</span>
+          <h2 class="section-headline">Nuestros Teatros & Salas Oficiales</h2>
+          <p style="color: var(--text-secondary); font-size: 0.94rem; margin-top: 4px;">
+            Los espacios físicos donde cobran vida nuestras temporadas, giras y producciones nacionales.
+          </p>
+        </div>
+
+        <div class="theaters-grid" id="theatersGridContainer">
+          <!-- Inyectado dinámicamente desde THEATERS_DATA -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 6: OPINIÓN / NOTICIAS / ARTÍCULOS / PREMIOS (Estilo Rottemberg)
+         ---------------------------------------------------------------------- -->
+    <section id="opinion" class="opinion-section">
+      <div class="container">
+        <div class="opinion-layout">
+          <div class="opinion-header-center">
+            <span class="section-tag">[ CRÓNICA & NOTAS ]</span>
+            <h2 class="section-headline" style="margin-top: 4px;">Opinión</h2>
+            <p style="color: var(--text-secondary); font-size: 1rem; margin-top: 6px;">
+              La mirada de <strong>Adrián Vocos</strong> sobre la autogestión, la docencia y el teatro argentino.
+            </p>
+          </div>
+
+          <ul class="opinion-list" id="opinionListContainer">
+            <!-- Inyectado dinámicamente desde OPINION_ARTICLES -->
+          </ul>
+
+          <div class="opinion-footer-btn-wrap">
+            <button type="button" class="btn-opinion-all" onclick="openAllArticlesModal()">
+              Ver todas las columnas
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 7: REDES SOCIALES (Estilo Multiteatro)
+         ---------------------------------------------------------------------- -->
+    <section class="social-section" aria-label="Redes Sociales Oficiales">
+      <div class="container">
+        <h3 class="social-section-title">Seguinos en Redes Sociales</h3>
+        <div class="social-icons-row">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/adrianvocos/" target="_blank" rel="noopener noreferrer"
+            class="social-icon-btn" aria-label="Instagram Adrián Vocos">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@adrianvocos" target="_blank" rel="noopener noreferrer"
+            class="social-icon-btn" aria-label="TikTok Adrián Vocos">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.85.12V9.35a6.33 6.33 0 0 0-.85-.06A6.34 6.34 0 0 0 3.14 15.6a6.34 6.34 0 0 0 10.82 4.48 6.28 6.28 0 0 0 1.86-4.48V8.71a8.18 8.18 0 0 0 4.77 1.52V6.78c-.34 0-.67-.03-1-.09z" />
+            </svg>
+          </a>
+          <!-- X / Twitter -->
+          <a href="https://twitter.com/adrianvocos" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
+            aria-label="X Adrián Vocos">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/adrianvocosteatro" target="_blank" rel="noopener noreferrer"
+            class="social-icon-btn" aria-label="Facebook Adrián Vocos">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@adrianvocos" target="_blank" rel="noopener noreferrer"
+            class="social-icon-btn" aria-label="YouTube Adrián Vocos">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg>
+          </a>
+          <!-- WhatsApp Oficial -->
+          <a href="https://wa.me/5493564000000?text=Hola%20Adrian,%20contacto%20desde%20la%20web%20oficial"
+            target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="WhatsApp Oficial Producción">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 8: BLOQUE INSTITUCIONAL (Estilo Multiteatro Marca Registrada)
+         ---------------------------------------------------------------------- -->
+    <section id="institucional" class="institutional-section">
+      <div class="container">
+        <div class="institutional-box">
+          <div class="inst-badge-logo">
+            ADRIÁN VOCOS <span>PRODUCCIONES</span>
+          </div>
+
+          <div class="institutional-text">
+            <p>
+              <strong>ADRIÁN VOCOS PRODUCCIONES</strong> es la compañía teatral y de gestión escénica con sede en San
+              Francisco, Córdoba, y presencia protagónica en las principales plazas del país, incluyendo las temporadas
+              oficiales de Villa Carlos Paz.
+            </p>
+            <p>
+              Con más de 15 años de trayectoria ininterrumpida y galardonada con Premios Carlos, nuestra estructura
+              integra dirección artística, producción ejecutiva, gestión de sala teatral propia, giras provinciales y el
+              Estudio de Formación Actoral más representativo de la región.
+            </p>
+            <p>
+              La más amplia y selecta programación de espectáculos se fusiona con una gestión transparente, unificando
+              la venta digital 24/7 en Platea VIP con la boletería física tradicional en sala con tickets impresos.
+            </p>
+          </div>
+
+          <button type="button" class="btn-inst-more" onclick="openInstitutionalModal()">
+            Conocé más sobre la compañía
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         SECCIÓN 9: ENLACES DE INTERÉS (Navegación Institucional Secundaria)
+         ---------------------------------------------------------------------- -->
+    <section class="quick-links-section" aria-label="Enlaces de interés">
+      <div class="container">
+        <div style="text-align: center;">
+          <span class="section-tag">[ SERVICIOS & RECURSOS ]</span>
+          <h3
+            style="font-family: var(--font-brand); font-size: 1.45rem; font-weight: 800; color: #FFFFFF; margin-top: 4px;">
+            Enlaces de Interés
+          </h3>
+        </div>
+
+        <div class="quick-links-grid">
+          <div class="quick-link-item"
+            onclick="openLinkModal('Programas de Mano & Fichas Técnicas', 'Consultá los elencos completos, direcciones y programas de mano de todas nuestras obras en cartel.')">
+            <span class="quick-link-chevron">›</span>
+            <span>Programas de Mano & Fichas Oficiales</span>
+          </div>
+
+          <div class="quick-link-item"
+            onclick="openLinkModal('Preguntas Frecuentes de Boletería', 'Información sobre compra con tarjeta, QR, transferencias, retiro de entradas impresas y mapa de ubicaciones en Platea VIP.')">
+            <span class="quick-link-chevron">›</span>
+            <span>Preguntas Frecuentes de Boletería</span>
+          </div>
+
+          <div class="quick-link-item"
+            onclick="openLinkModal('Horarios de Boletería Física y Retiro', 'Boletería de Nuestra Sala abierta de martes a domingos de 18:00 a 22:00 hs para venta presencial y retiro de tickets.')">
+            <span class="quick-link-chevron">›</span>
+            <span>Entradas y Horarios de Boletería</span>
+          </div>
+
+          <div class="quick-link-item"
+            onclick="openLinkModal('Estudio de Actuación & Talleres', 'Inscripciones para el ciclo lectivo 2027 en talleres infantiles, adolescentes y adultos dirigidos por Adrián Vocos.')">
+            <span class="quick-link-chevron">›</span>
+            <span>Estudio de Formación & Talleres</span>
+          </div>
+
+          <div class="quick-link-item"
+            onclick="openLinkModal('Giras & Contrataciones Municipales', 'Información para municipios, secretarías de cultura y festivales interesados en contratar las producciones de La Comedia.')">
+            <span class="quick-link-chevron">›</span>
+            <span>Contrataciones para Festivales y Giras</span>
+          </div>
+
+          <div class="quick-link-item"
+            onclick="openLinkModal('Prensa, Coberturas & Contacto', 'Atención directa para medios de comunicación, entrevistas y acreditaciones periodísticas para funciones de prensa.')">
+            <span class="quick-link-chevron">›</span>
+            <span>Prensa & Contacto Institucional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       06. FOOTER INSTITUCIONAL CORPORATIVO (Preservado)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="brand-badge" style="font-size: 0.95rem;">AV</div>
+            <span style="font-family: var(--font-brand); font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">ADRIÁN
+              VOCOS PRODUCCIONES</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; max-width: 380px;">
+            Empresa de producción teatral, dirección de espectáculos de gran formato y gestión de salas independientes
+            con sede en San Francisco, Córdoba y temporadas nacionales en Villa Carlos Paz.
+          </p>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Boletería & Salas</h4>
+          <ul class="footer-links-list">
+            <li><a href="#cartelera">Temporada Carlos Paz 2027</a></li>
+            <li><a href="#cartelera">San Francisco (Nuestra Sala)</a></li>
+            <li><a href="#teatros">Nuestros Teatros Oficiales</a></li>
+            <li><a href="javascript:void(0)" onclick="openPlateaModal('Plataforma General', 'Platea VIP')">Venta Oficial
+                Platea VIP</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Contacto Institucional</h4>
+          <ul class="footer-links-list">
+            <li><strong>Atención:</strong> WhatsApp Oficial Producción</li>
+            <li><strong>Instagram:</strong> <a href="https://www.instagram.com/adrianvocos/" target="_blank"
+                rel="noopener noreferrer" style="color: var(--red-brand); font-weight: 700;">@adrianvocos</a></li>
+            <li><strong>Sede Central:</strong> San Francisco, Córdoba</li>
+            <li><strong>Prensa & Giras:</strong> producciones@adrianvocos.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>
+          ADRIÁN VOCOS · LA COMEDIA SAN FRANCISCO © 2026. Todos los derechos reservados.
+        </div>
+        <div>
+          Plataforma de Exhibición y Boletería Teatral · Conexión directa a Platea VIP
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALES DIALOG ACCESIBLES (<dialog> según Modern Web Guidance)
+       ======================================================================== -->
+
+  <!-- 1. Modal de Detalles de Obra (+ Info) -->
+  <dialog id="playInfoDialog" class="app-modal-dialog" aria-labelledby="dialogPlayTitle">
+    <div class="modal-dialog-inner">
+      <div class="modal-dialog-header">
+        <span class="modal-header-badge" id="dialogPlayBadge">TEMPORADA CARLOS PAZ</span>
+        <button type="button" class="modal-dialog-close" onclick="closePlayDetails()"
+          aria-label="Cerrar detalles">✕</button>
+      </div>
+
+      <div class="modal-dialog-body">
+        <div class="modal-poster-col">
+          <div class="modal-poster-wrap">
+            <img id="dialogPosterImg" src="resources/images/plays/adrian-teatro.jpg" alt="Afiche de la obra"
+              class="modal-poster-img">
+          </div>
+          <div class="modal-quick-meta">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">GÉNERO:</span>
+              <strong id="dialogGenre" style="color: #FFFFFF;">Comedia</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">DURACIÓN:</span>
+              <strong id="dialogDuration" style="color: #FFFFFF;">90 min</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-content-col">
+          <div>
+            <div class="modal-play-subtitle" id="dialogSubtitle">TEMPORADA OFICIAL CARLOS PAZ</div>
+            <h3 class="modal-play-title" id="dialogPlayTitle">Andrea del Boca & Gran Elenco</h3>
+          </div>
+
+          <p class="modal-synopsis-text" id="dialogSynopsis">
+            Sinopsis completa de la obra teatral.
+          </p>
+
+          <div class="modal-meta-grid">
+            <div class="modal-meta-item">
+              <span>DIRECCIÓN GENERAL</span>
+              <strong id="dialogDirector">Adrián Vocos</strong>
+            </div>
+            <div class="modal-meta-item">
+              <span>PRODUCCIÓN</span>
+              <strong id="dialogProduction">Adrián Vocos Producciones</strong>
+            </div>
+            <div class="modal-meta-item" style="grid-column: 1 / -1;">
+              <span>ELENCO / PROTAGONISTAS</span>
+              <strong id="dialogCast">Andrea del Boca y elenco estelar</strong>
+            </div>
+            <div class="modal-meta-item" style="grid-column: 1 / -1;">
+              <span>SALA & FUNCIONES</span>
+              <strong id="dialogVenueSchedule" style="color: var(--gold-accent);">Teatro Carlos Paz · Mié a Dom 21:30
+                hs</strong>
+            </div>
+          </div>
+
+          <div class="modal-box-boleteria">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: var(--platea-vip); flex-shrink: 0;">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <div>
+              <strong style="color: #FFFFFF; display: block;">Modalidad de Boletería Oficial</strong>
+              <span id="dialogTicketsNotice">Venta numerada en línea mediante Platea VIP + Boletería física tradicional
+                en sala con tickets impresos.</span>
+            </div>
+          </div>
+
+          <div class="modal-actions-row">
+            <button type="button" class="btn-card-platea" id="dialogBuyBtn" onclick="dialogProceedToPlatea()"
+              style="flex: 1.3; padding: 12px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+              Comprar en Platea VIP
+            </button>
+            <a id="dialogWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-card-more"
+              style="flex: 1; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              WhatsApp Boletería
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Modal Platea VIP Redirección -->
+  <dialog id="plateaModalDialog" class="platea-modal-dialog" aria-labelledby="plateaModalTitle">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <div
+        style="display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--platea-vip); text-transform: uppercase; font-weight: 700;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+        Boletería Oficial Platea VIP
+      </div>
+      <button type="button" class="modal-dialog-close" onclick="closePlateaModal()"
+        aria-label="Cerrar modal">&times;</button>
+    </div>
+
+    <h3 id="plateaModalTitle"
+      style="font-family: var(--font-brand); font-size: 1.45rem; font-weight: 800; color: #FFFFFF; line-height: 1.15; margin-bottom: 12px;">
+      Obra Seleccionada
+    </h3>
+
+    <div
+      style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 16px; font-family: var(--font-mono); font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px;">
+      <div style="display: flex; justify-content: space-between;">
+        <span style="color: var(--text-muted);">SALA:</span>
+        <strong id="modalVenueName" style="color: #FFFFFF;">-</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between;">
+        <span style="color: var(--text-muted);">SISTEMA:</span>
+        <span style="color: var(--platea-vip); font-weight: 700;">Plano de Butacas Interactivo</span>
+      </div>
+      <div style="display: flex; justify-content: space-between;">
+        <span style="color: var(--text-muted);">COMISIÓN EXTRA:</span>
+        <span style="color: #48BB78; font-weight: 700;">0% (Cobro Directo)</span>
+      </div>
+    </div>
+
+    <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 20px;">
+      Estás por ingresar a la ticketera oficial <strong>Platea VIP</strong> contratada por la producción de Adrián Vocos
+      para seleccionar tus ubicaciones en el plano y abonar con tarjeta, QR o transferencia.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <button type="button" class="btn-card-platea" style="width: 100%; padding: 12px;" onclick="proceedToPlateaVIP()">
+        Continuar a Platea VIP Oficial
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
+      <button type="button"
+        style="background: transparent; border: 1px solid var(--border-medium); color: var(--text-secondary); font-size: 0.85rem; padding: 10px; border-radius: var(--radius-sm); cursor: pointer;"
+        onclick="closePlateaModal()">
+        Volver a la Cartelera
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 3. Modal de Artículo de Opinión -->
+  <dialog id="articleModalDialog" class="app-modal-dialog" aria-labelledby="articleModalTitle">
+    <div class="modal-dialog-inner">
+      <div class="modal-dialog-header">
+        <span class="modal-header-badge" id="articleModalBadge">OPINIÓN & CRÓNICA TEATRAL</span>
+        <button type="button" class="modal-dialog-close" onclick="closeArticleModal()"
+          aria-label="Cerrar artículo">✕</button>
+      </div>
+      <div style="padding: 30px clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 18px;">
+        <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold-accent);"
+          id="articleModalDate">Fecha</div>
+        <h3 id="articleModalTitle"
+          style="font-family: var(--font-brand); font-size: 1.85rem; font-weight: 800; color: #FFFFFF; line-height: 1.2;">
+          Título de la columna</h3>
+        <div style="font-size: 0.88rem; color: var(--red-brand); font-weight: 700;" id="articleModalAuthor">Por Adrián
+          Vocos</div>
+        <div
+          style="font-size: 1rem; color: var(--text-secondary); line-height: 1.75; display: flex; flex-direction: column; gap: 14px;"
+          id="articleModalBody">
+          <!-- Texto completo inyectado dinámicamente -->
+        </div>
+        <div style="margin-top: 10px;">
+          <button type="button" class="btn-card-more" onclick="closeArticleModal()">Cerrar lectura</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Modal de Información de Teatro / Establecimiento -->
+  <dialog id="theaterModalDialog" class="app-modal-dialog" aria-labelledby="theaterModalName">
+    <div class="modal-dialog-inner">
+      <div class="modal-dialog-header">
+        <span class="modal-header-badge">ESTABLECIMIENTO TEATRAL OFICIAL</span>
+        <button type="button" class="modal-dialog-close" onclick="closeTheaterModal()"
+          aria-label="Cerrar teatro">✕</button>
+      </div>
+      <div class="modal-dialog-body">
+        <div class="modal-poster-col">
+          <div class="modal-poster-wrap" style="aspect-ratio: 1 / 1;">
+            <img id="theaterModalImg" src="resources/images/theaters/teatrillo_sanfrancisco.jpg" alt="Foto del teatro"
+              class="modal-poster-img">
+          </div>
+          <div class="modal-quick-meta">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">CAPACIDAD:</span>
+              <strong id="theaterModalCapacity" style="color: #FFFFFF;">250 loc.</strong>
+            </div>
+          </div>
+        </div>
+        <div class="modal-content-col">
+          <div>
+            <div class="modal-play-subtitle" id="theaterModalCity">SAN FRANCISCO, CÓRDOBA</div>
+            <h3 class="modal-play-title" id="theaterModalName">Nuestra Sala Teatral</h3>
+            <div
+              style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px;"
+              id="theaterModalAddress">Dirección</div>
+          </div>
+          <p class="modal-synopsis-text" id="theaterModalFeatures">
+            Descripción y características de la sala.
+          </p>
+          <div class="modal-box-boleteria">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color: var(--platea-vip); flex-shrink: 0;">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <div>
+              <strong style="color: #FFFFFF; display: block;">Modalidad de Boletería de Sala</strong>
+              <span>Venta y retiro anticipado en boletería presencial + Localidades online 24/7 en Platea VIP.</span>
+            </div>
+          </div>
+          <div class="modal-actions-row">
+            <a href="#cartelera" class="btn-card-platea" style="flex: 1; padding: 12px; text-align: center;"
+              onclick="closeTheaterModal()">
+              Ver Obras en esta Sala
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Modal Genérico de Enlaces de Interés / Comunidad / Institucional -->
+  <dialog id="infoGenericDialog" class="app-modal-dialog" aria-labelledby="genericModalTitle">
+    <div class="modal-dialog-inner">
+      <div class="modal-dialog-header">
+        <span class="modal-header-badge" id="genericModalBadge">INFORMACIÓN INSTITUCIONAL</span>
+        <button type="button" class="modal-dialog-close" onclick="closeGenericModal()"
+          aria-label="Cerrar modal">✕</button>
+      </div>
+      <div style="padding: 30px clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px;">
+        <h3 id="genericModalTitle"
+          style="font-family: var(--font-brand); font-size: 1.7rem; font-weight: 800; color: #FFFFFF; line-height: 1.2;">
+          Título</h3>
+        <p id="genericModalBody" style="font-size: 1rem; color: var(--text-secondary); line-height: 1.7;">
+          Contenido descriptivo.
+        </p>
+        <div style="display: flex; gap: 12px; margin-top: 8px;">
+          <a id="genericModalWaBtn" href="https://wa.me/5493564000000" target="_blank" rel="noopener noreferrer"
+            class="btn-card-platea" style="padding: 10px 18px;">
+            Consultar por WhatsApp
+          </a>
+          <button type="button" class="btn-card-more" onclick="closeGenericModal()">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 6. Modal de Información de Formación Actoral & Estudio Vocos -->
+  <dialog id="formationModalDialog" class="app-modal-dialog" aria-labelledby="formationModalTitle">
+    <div class="modal-dialog-inner">
+      <div class="modal-dialog-header">
+        <span class="modal-header-badge" style="color: var(--gold-accent);">FORMACIÓN ACTORAL · ESTUDIO ADRIÁN VOCOS</span>
+        <button type="button" class="modal-dialog-close" onclick="closeFormationModal()"
+          aria-label="Cerrar modal">✕</button>
+      </div>
+      <div style="padding: 28px clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 18px;">
+        <div>
+          <div style="display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold-accent); text-transform: uppercase; font-weight: 700; margin-bottom: 6px;">
+            📍 Teatrillo · 9 de Julio 1167 (San Francisco)
+          </div>
+          <h3 id="formationModalTitle"
+            style="font-family: var(--font-brand); font-size: 1.75rem; font-weight: 800; color: #FFFFFF; line-height: 1.2;">
+            Clases de Teatro & Formación Actoral
+          </h3>
+          <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+            Dirección general y docencia: <strong style="color: #FFFFFF;">Adrián Vocos</strong> (Director teatral, maestro de actores y productor).
+          </div>
+        </div>
+
+        <div style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.65; display: flex; flex-direction: column; gap: 10px;">
+          <p>
+            Formarte con un director en actividad es aprender el teatro desde la experiencia, el escenario y el trabajo con actores.
+          </p>
+          <p>
+            Si siempre quisiste actuar, retomar tu formación o dar tus primeros pasos, el Estudio ofrece una propuesta de formación profesional para actores y actrices, con o sin experiencia previa. El teatro se aprende haciéndolo.
+          </p>
+        </div>
+
+        <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+          <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 10px;">
+            GRUPOS Y NIVELES DE FORMACIÓN
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px 14px;">
+              <strong style="color: #FFFFFF; display: block; font-size: 0.9rem;">• Niños</strong>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Iniciación lúdica y expresión escénica.</span>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px 14px;">
+              <strong style="color: #FFFFFF; display: block; font-size: 0.9rem;">• Pre y adolescentes</strong>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Desarrollo vocal, corporal y creatividad.</span>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 10px 14px;">
+              <strong style="color: #FFFFFF; display: block; font-size: 0.9rem;">• Adultos</strong>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Con o sin experiencia previa.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px; background: rgba(217, 20, 36, 0.08); border: 1px solid rgba(217, 20, 36, 0.25); border-radius: var(--radius-sm); padding: 12px 16px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="color: var(--red-brand); flex-shrink: 0;">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <div style="font-size: 0.85rem; color: var(--text-secondary);">
+            <strong style="color: #FFFFFF; display: block;">Sede de Cursado: Teatrillo</strong>
+            9 de Julio 1167 · San Francisco, Córdoba · Consultas e inscripciones: <strong>15590390</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px;">
+          <a href="https://wa.me/5493564590390?text=Hola%20Adrian,%20quisiera%20consultar%20por%20las%20clases%20de%20teatro%20y%20nuevos%20ingresos%20al%20Estudio"
+            target="_blank" rel="noopener noreferrer" class="btn-card-platea"
+            style="flex: 1.5; padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            Consultar Inscripciones por WhatsApp
+          </a>
+          <button type="button" class="btn-card-more" onclick="closeFormationModal()" style="flex: 1; padding: 12px;">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
+       SCRIPTS: HERO SLIDER (FADE & KEN BURNS), CAROUSELS & MODALES ACCESIBLES
+       ======================================================================== -->
+  <script type="module">
+    // ==========================================================================
+    // 1. ESTRUCTURAS DE DATOS MODULARES
+    // ==========================================================================
+
+    // Hero Slider Panorámico (Configurable)
+    const HERO_SLIDES_DATA = [
+      {
+        id: 'votemos',
+        title: 'VOTEMOS',
+        description: 'La gran comedia de la temporada Carlos Paz 2027 bajo la dirección general de Adrián Vocos.',
+        badge: 'CARLOS PAZ 2027 · TEMPORADA NACIONAL',
+        image: 'resources/images/flyers/carlos_paz_votemos_cartelera2027.jpg',
+        playKey: 'votemos'
+      },
+      {
+        id: 'rebelion-otonal',
+        title: 'REBELIÓN OTOÑAL',
+        description: 'La aclamada comedia dramática de La Comedia San Francisco. Dirección: Adrián Vocos.',
+        badge: 'LA COMEDIA SAN FRANCISCO',
+        image: 'resources/images/flyers/san_francisco_rebelion_2911.jpg',
+        playKey: 'rebelion-otonal'
+      },
+      {
+        id: 'misery',
+        title: 'MISERY',
+        description: 'El célebre thriller psicológico de Stephen King en una puesta intensa y premiada.',
+        badge: 'PRODUCCIÓN NACIONAL · THRILLER',
+        image: 'resources/images/flyers/san_francisco_misery-king_1104.jpg',
+        playKey: 'misery'
+      },
+      {
+        id: 'suenio-verano',
+        title: 'SUEÑO DE UNA NOCHE DE VERANO',
+        description: 'El clásico de William Shakespeare con el sello estético inconfundible de La Comedia San Francisco.',
+        badge: 'LA COMEDIA SAN FRANCISCO · CLÁSICO',
+        image: 'resources/images/flyers/san_francisco_sueniodeunanochedeverano_1612.jpg',
+        playKey: 'suenio-verano'
+      }
+    ];
+
+    // Catálogo Completo de Obras para Modal + Info
+    const PLAYS_DATA = {
+      'votemos': {
+        title: 'Votemos',
+        subtitle: 'Temporada Oficial Villa Carlos Paz 2027',
+        badge: 'TEMPORADA CARLOS PAZ',
+        image: 'resources/images/flyers/carlos_paz_votemos_cartelera2027.jpg',
+        genre: 'Comedia Teatral / Enredos',
+        venueSchedule: 'Teatro Candilejas (Carlos Paz) · Miércoles a Domingos 21:30 hs',
+        duration: '90 minutos',
+        director: 'Adrián Vocos',
+        cast: 'Elenco Estelar Temporada Carlos Paz',
+        production: 'Adrián Vocos Producciones',
+        synopsis: 'Una comedia hilarante y filosa sobre la convivencia, las decisiones colectivas y los secretos insospechados de un consorcio frente a un dilema inesperado. Con dirección general de Adrián Vocos, una de las grandes atracciones de la temporada en las sierras cordobesas.',
+        ticketsNotice: 'Ubicaciones numeradas en Platea VIP y venta directa en boletería del Teatro Candilejas.',
+        venueKey: 'Teatro Candilejas',
+        whatsappMsg: 'Hola Adrian, quisiera consultar por entradas para Votemos en Carlos Paz'
+      },
+      'misery': {
+        title: 'Misery (Stephen King)',
+        subtitle: 'Basada en el thriller de Stephen King',
+        badge: 'PRODUCCIÓN NACIONAL',
+        image: 'resources/images/flyers/san_francisco_misery-king_1104.jpg',
+        genre: 'Thriller / Drama Psicológico',
+        venueSchedule: 'Teatro Candilejas (Carlos Paz) · Jueves a Sábados 22:00 hs',
+        duration: '85 minutos',
+        director: 'Adrián Vocos',
+        cast: 'Elenco Protagónico de Primer Nivel',
+        production: 'Adrián Vocos Producciones',
+        synopsis: 'Aclamada adaptación teatral del célebre thriller de Stephen King. Tras un accidente automovilístico en una tormenta de nieve, el novelista Paul Sheldon es rescatado por Annie Wilkes, una enfermera que resulta ser su admiradora más fanática. El refugio pronto se transforma en un cautiverio de tensión psicológica sin tregua.',
+        ticketsNotice: 'Ubicaciones numeradas en Platea VIP y venta directa en boletería del Teatro Candilejas.',
+        venueKey: 'Teatro Candilejas',
+        whatsappMsg: 'Hola Adrian, quisiera consultar por entradas para Misery'
+      },
+      'gala-carlospaz': {
+        title: 'Noche de Gala Carlos Paz',
+        subtitle: 'Celebración Teatral & Premiaciones',
+        badge: 'GALA ESPECIAL',
+        image: 'resources/images/awards/adrian-teatro-premio.jpg',
+        genre: 'Teatro de Celebración & Homenajes',
+        venueSchedule: 'Teatro Candilejas / Teatros Oficiales · Lunes Especiales 22:00 hs',
+        duration: '100 minutos',
+        director: 'Adrián Vocos',
+        cast: 'Elencos Unidos & Artistas Invitados',
+        production: 'Adrián Vocos Producciones',
+        synopsis: 'Encuentros escénicos de gala que celebran a los elencos más destacados de la temporada veraniega con homenajes a la trayectoria teatral argentina, música en vivo y la presencia de premiados de la temporada.',
+        ticketsNotice: 'Venta especial anticipada en Platea VIP.',
+        venueKey: 'Teatro Candilejas',
+        whatsappMsg: 'Hola Adrian, quisiera consultar por la Noche de Gala en Carlos Paz'
+      },
+      'rebelion-otonal': {
+        title: 'Rebelión Otoñal',
+        subtitle: 'La Comedia San Francisco · Dirección: Adrián Vocos',
+        badge: 'LA COMEDIA SAN FRANCISCO',
+        image: 'resources/images/flyers/san_francisco_rebelion_2911.jpg',
+        genre: 'Comedia Dramática',
+        venueSchedule: 'Nuestra Sala (San Francisco) · Viernes y Domingos 21:00 hs',
+        duration: '90 minutos',
+        director: 'Adrián Vocos',
+        cast: 'Elenco Estable de La Comedia San Francisco',
+        production: 'La Comedia San Francisco',
+        synopsis: 'Una obra conmovedora, tierna y divertida que celebra la libertad, la complicidad y los lazos afectivos en la madurez. Con la aguda mirada directiva de Adrián Vocos y actuaciones entrañables.',
+        ticketsNotice: 'Localidades en Platea VIP y boletería física de Nuestra Sala.',
+        venueKey: 'Nuestra Sala San Francisco',
+        whatsappMsg: 'Hola Adrian, quisiera reservar entradas para Rebelión Otoñal'
+      },
+      'suenio-verano': {
+        title: 'Sueño de una Noche de Verano',
+        subtitle: 'William Shakespeare · La Comedia San Francisco',
+        badge: 'LA COMEDIA SAN FRANCISCO',
+        image: 'resources/images/flyers/san_francisco_sueniodeunanochedeverano_1612.jpg',
+        genre: 'Clásico Teatral / Comedia Poética',
+        venueSchedule: 'Nuestra Sala (San Francisco) · Sábados 21:30 hs',
+        duration: '95 minutos',
+        director: 'Adrián Vocos',
+        cast: 'Gran Elenco de La Comedia San Francisco',
+        production: 'La Comedia San Francisco',
+        synopsis: 'La inmortal comedia de equívocos, hechizos y pasiones de William Shakespeare. Una versión ágil, dinámica y visualmente cautivante con más de 15 intérpretes en escena.',
+        ticketsNotice: 'Venta anticipada en Platea VIP y en la sala antes de la función.',
+        venueKey: 'Nuestra Sala San Francisco',
+        whatsappMsg: 'Hola Adrian, quisiera reservar para Sueño de una Noche de Verano'
+      },
+      'academia-fem': {
+        title: 'Academia FEM',
+        subtitle: 'La Comedia San Francisco · Dirección: Adrián Vocos',
+        badge: 'LA COMEDIA SAN FRANCISCO',
+        image: 'resources/images/flyers/san_francisco_academiaFEM_1312.jpg',
+        genre: 'Comedia / Ensamble Escénico',
+        venueSchedule: 'Nuestra Sala (San Francisco) · Domingos 20:30 hs',
+        duration: '80 minutos',
+        director: 'Adrián Vocos',
+        cast: 'Elenco de La Comedia San Francisco',
+        production: 'Adrián Vocos Producciones',
+        synopsis: 'Una obra fresca, moderna y desopilante sobre la convivencia, los desafíos y las aspiraciones de un grupo de mujeres en un espacio de formación particular.',
+        ticketsNotice: 'Disponibles en Platea VIP y boletería física de Nuestra Sala.',
+        venueKey: 'Nuestra Sala San Francisco',
+        whatsappMsg: 'Hola Adrian, quisiera reservar para Academia FEM'
+      },
+      'gira-festivales': {
+        title: 'Giras & Festivales de Verano',
+        subtitle: 'Teatro Real (Córdoba) & Circuitos Provinciales',
+        badge: 'GIRA PROVINCIAL Y NACIONAL',
+        image: 'resources/images/theaters/adrian-teatro-lleno.jpg',
+        genre: 'Gira Teatral / Programación Oficial',
+        venueSchedule: 'Teatro Real (Córdoba) y Teatros Municipales · Temporada 2027',
+        duration: 'Según espectáculo',
+        director: 'Adrián Vocos',
+        cast: 'La Comedia San Francisco',
+        production: 'Adrián Vocos Producciones',
+        synopsis: 'Las producciones de La Comedia San Francisco recorren las principales salas oficiales y festivales veraniegos de Córdoba, Santa Fe y el país, acercando teatro popular con despliegue escénico propio.',
+        ticketsNotice: 'Platea VIP y boleterías de cada teatro asociado.',
+        venueKey: 'Teatro Real Córdoba',
+        whatsappMsg: 'Hola Adrian, consulta por funciones y contratación para festivales de La Comedia'
+      },
+      'muestra-estudio': {
+        title: 'Ciclo Egresados Estudio Vocos',
+        subtitle: 'Nuevos Talentos en Escena',
+        badge: 'ESTUDIO DE FORMACIÓN',
+        image: 'resources/images/plays/adrian-teatro-direccion.jpg',
+        genre: 'Muestras & Nuevas Obras',
+        venueSchedule: 'Nuestra Sala (San Francisco) · Viernes 20:00 hs',
+        duration: '70 minutos',
+        director: 'Adrián Vocos',
+        cast: 'Alumnos del Nivel Avanzado del Estudio Vocos',
+        production: 'Estudio de Formación Actoral',
+        synopsis: 'Los actores y actrices formados en el Estudio de Adrián Vocos presentan sus obras de egreso ante el público, demostrando solvencia y entrenamiento escénico riguroso.',
+        ticketsNotice: 'Entradas en boletería de la sala y Platea VIP.',
+        venueKey: 'Nuestra Sala San Francisco',
+        whatsappMsg: 'Hola Adrian, consulta por el Ciclo de Egresados del Estudio'
+      }
+    };
+
+    // Teatros y Establecimientos Oficiales
+    const THEATERS_DATA = [
+      {
+        id: 'nuestra-sala',
+        name: 'Teatrillo Municipal · Nuestra Sala',
+        city: 'San Francisco, Córdoba',
+        address: 'Bv. 25 de Mayo 1940, San Francisco',
+        capacity: '250 localidades',
+        features: 'Sede histórica de La Comedia San Francisco. Acústica calibrada, parrilla de iluminación, butacas confortables, camarines amplios y doble boletería (física tradicional en sala y Platea VIP online).',
+        image: 'resources/images/theaters/teatrillo_sanfrancisco.jpg'
+      },
+      {
+        id: 'teatro-candilejas',
+        name: 'Teatro Candilejas',
+        city: 'Villa Carlos Paz, Córdoba',
+        address: 'Pje. Niní Marshall 75, Villa Carlos Paz',
+        capacity: '700 localidades',
+        features: 'Histórico complejo teatral en el corazón de Carlos Paz. Sede de las temporadas consagradas de Adrián Vocos Producciones y La Comedia San Francisco.',
+        image: 'resources/images/theaters/teatro_candilejas.jpg'
+      },
+      {
+        id: 'teatro-luxor',
+        name: 'Teatro Luxor',
+        city: 'Villa Carlos Paz, Córdoba',
+        address: 'Av. Libertad 211, Villa Carlos Paz',
+        capacity: '1200 localidades',
+        features: 'El teatro más imponente y tecnológicamente avanzado de Villa Carlos Paz, escenario de las máximas premiaciones de los Premios Carlos y grandes veladas de gala.',
+        image: 'resources/images/theaters/Teatro-Luxor-Carlos-Paz-6-700x430.jpg'
+      },
+      {
+        id: 'sala-oficial',
+        name: 'Salas Oficiales & Giras',
+        city: 'Córdoba y Circuitos Nacionales',
+        address: 'Circuitos oficiales y festivales de verano',
+        capacity: 'Salas Colmadas',
+        features: 'Funciones con localidades agotadas en los principales escenarios provinciales, con infraestructura escénica propia y el calor de miles de espectadores.',
+        image: 'resources/images/theaters/adrian-teatro-lleno.jpg'
+      }
+    ];
+
+    // Artículos de Opinión (La mirada de Adrián Vocos)
+    const OPINION_ARTICLES = [
+      {
+        id: 'marquesinas-nacionales',
+        title: 'El teatro del interior en las grandes marquesinas nacionales',
+        date: 'Noviembre 14, 2026',
+        author: 'Por Adrián Vocos',
+        excerpt: 'Demostrar que desde San Francisco se pueden montar producciones de gran formato para competir en Villa Carlos Paz con figuras como Andrea del Boca o Misery es el fruto de un trabajo de autogestión sin descanso.',
+        fullText: 'Durante décadas se pensó que el teatro de gran convocatoria debía generarse exclusivamente en Buenos Aires y trasladarse en verano a las sierras. Hoy, La Comedia San Francisco y nuestra productora demuestran que el interior productivo tiene talento, infraestructura y vigor artístico para liderar marquesinas nacionales. El desembarco en Villa Carlos Paz junto a figuras consagradas consolida un modelo federal donde la excelencia escénica nace de las propias salas provinciales.'
+      },
+      {
+        id: 'autogestion-salas-llenas',
+        title: 'La Comedia San Francisco: 15 años de autogestión y salas llenas',
+        date: 'Octubre 28, 2026',
+        author: 'Por Adrián Vocos',
+        excerpt: 'El Conventillo de la Paloma con 20 artistas en escena no es una casualidad: es la confirmación de que el público responde masivamente cuando se respeta la calidad y la cercanía popular.',
+        fullText: 'Sostener una compañía independiente durante 15 años requiere constancia, disciplina y un pacto inquebrantable con el público. Cuando estrenamos El Conventillo de la Paloma con 20 actores, orquesta en vivo y vestuario de época, sabíamos que asumíamos un riesgo mayúsculo. La respuesta fue unánime: sala colmada función tras función. Ese calor del espectador es el motor que nos impulsa a seguir proyectando nuevos estrenos cada temporada.'
+      },
+      {
+        id: 'premios-carlos-balance',
+        title: 'Premios Carlos: el reconocimiento al trabajo incansable de nuestros elencos',
+        date: 'Agosto 19, 2026',
+        author: 'Por Adrián Vocos',
+        excerpt: 'Las estatuillas doradas son un mimo al corazón, pero el verdadero premio es la platea repleta de aplausos cada noche de función.',
+        fullText: 'Los Premios Carlos son una vidriera de enorme prestigio para el teatro nacional. Ser reconocidos y nominados año tras año frente a las mayores empresas de la industria nos llena de orgullo. Sin embargo, en cada ensayo y en cada función recordamos que el galardón más valioso es el aplauso sincero del vecino que compra su entrada, se sienta en la butaca y vive una experiencia transformadora durante dos horas.'
+      },
+      {
+        id: 'boleteria-digital-fisica',
+        title: 'La importancia de la boletería física conviviendo con el mundo digital',
+        date: 'Mayo 12, 2026',
+        author: 'Por Adrián Vocos',
+        excerpt: 'Integrar Platea VIP con el expendio de tickets impresos tradicionales en la ventanilla de sala asegura que nadie quede afuera de la experiencia teatral.',
+        fullText: 'En tiempos donde la digitalización avanza a pasos agigantados, los teatristas tenemos la responsabilidad de no excluir a nadie. Por eso en nuestras salas apostamos a un esquema mixto: la comodidad de comprar online con mapa interactivo en Platea VIP las 24 horas, junto al valor entrañable de la boletería física donde la familia puede acercarse, charlar con el boletero y llevarse su ticket térmico coleccionable impreso en mano.'
+      },
+      {
+        id: 'formar-actores-hoy',
+        title: 'Formar actores hoy: pasión, disciplina y verdad escénica',
+        date: 'Marzo 04, 2026',
+        author: 'Por Adrián Vocos',
+        excerpt: 'El Estudio de Actuación es nuestro semillero: no enseñamos solo a actuar ante una cámara, formamos artistas para el escenario vivo.',
+        fullText: 'La actuación no se aprende desde la teoría abstracta: se aprende pisando las tablas, sintiendo la mirada del público y dominando la respiración bajo las luces del escenario. En nuestro Estudio de Formación vemos nacer a jóvenes y adultos que luego protagonizan piezas como Bajo Terapia o El Loco y la Camisa. Ver a un alumno convertirse en profesional sobre el escenario es la mayor recompensa que un director puede recibir.'
+      }
+    ];
+
+    // ==========================================================================
+    // 2. HERO SLIDER LOGIC (FADE, AUTOPLAY 5S, KEN BURNS, ACCESIBLE)
+    // ==========================================================================
+    const heroSlidesWrapper = document.getElementById('heroSlidesWrapper');
+    const heroDotsNav = document.getElementById('heroDotsNav');
+    const heroStatusRegion = document.getElementById('heroStatusRegion');
+    let heroCurrentIndex = 0;
+    let heroAutoplayTimer = null;
+
+    function renderHeroSlider() {
+      heroSlidesWrapper.innerHTML = '';
+      heroDotsNav.innerHTML = '';
+
+      HERO_SLIDES_DATA.forEach((slide, idx) => {
+        // Slide DOM
+        const slideElem = document.createElement('div');
+        slideElem.className = `hero-slide-item ${idx === 0 ? 'active' : ''}`;
+        slideElem.setAttribute('role', 'group');
+        slideElem.setAttribute('aria-roledescription', 'slide');
+        slideElem.setAttribute('aria-label', `${idx + 1} de ${HERO_SLIDES_DATA.length}`);
+
+        slideElem.innerHTML = `
+          <div class="hero-slide-bg" style="background-image: url('${slide.image}');"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge-row">
+              <span class="hero-badge-tag">${slide.badge}</span>
+            </div>
+            <h2 class="hero-title-main">${slide.title}</h2>
+            <p class="hero-description">${slide.description}</p>
+            <button type="button" class="hero-btn-action" onclick="openPlayDetails('${slide.playKey}')">
+              Más Información ›
+            </button>
+          </div>
+        `;
+        heroSlidesWrapper.appendChild(slideElem);
+
+        // Dot DOM
+        const dotBtn = document.createElement('button');
+        dotBtn.type = 'button';
+        dotBtn.className = 'hero-dot-btn';
+        dotBtn.setAttribute('aria-label', `Ir a diapositiva ${idx + 1}: ${slide.title}`);
+        dotBtn.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+        dotBtn.onclick = () => goToHeroSlide(idx);
+        heroDotsNav.appendChild(dotBtn);
+      });
+
+      updateHeroStatus(0);
+      startHeroAutoplay();
+    }
+
+    window.goToHeroSlide = function (targetIndex) {
+      const slides = heroSlidesWrapper.querySelectorAll('.hero-slide-item');
+      const dots = heroDotsNav.querySelectorAll('.hero-dot-btn');
+      if (!slides.length) return;
+
+      slides[heroCurrentIndex].classList.remove('active');
+      dots[heroCurrentIndex].setAttribute('aria-current', 'false');
+
+      heroCurrentIndex = (targetIndex + slides.length) % slides.length;
+
+      slides[heroCurrentIndex].classList.add('active');
+      dots[heroCurrentIndex].setAttribute('aria-current', 'true');
+
+      updateHeroStatus(heroCurrentIndex);
+      restartHeroAutoplay();
+    };
+
+    window.changeHeroSlide = function (direction) {
+      goToHeroSlide(heroCurrentIndex + direction);
+    };
+
+    function updateHeroStatus(index) {
+      const current = HERO_SLIDES_DATA[index];
+      if (current && heroStatusRegion) {
+        heroStatusRegion.textContent = `Diapositiva ${index + 1} de ${HERO_SLIDES_DATA.length}: ${current.title}`;
+      }
+    }
+
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      heroAutoplayTimer = setInterval(() => {
+        changeHeroSlide(1);
+      }, 5000);
+    }
+
+    function stopHeroAutoplay() {
+      if (heroAutoplayTimer) {
+        clearInterval(heroAutoplayTimer);
+        heroAutoplayTimer = null;
+      }
+    }
+
+    function restartHeroAutoplay() {
+      stopHeroAutoplay();
+      startHeroAutoplay();
+    }
+
+    const heroViewport = document.getElementById('heroViewport');
+    if (heroViewport) {
+      heroViewport.addEventListener('mouseenter', stopHeroAutoplay);
+      heroViewport.addEventListener('mouseleave', startHeroAutoplay);
+    }
+
+    // ==========================================================================
+    // 3. CARRUSELES HORIZONTALES DE CARTELERA
+    // ==========================================================================
+    window.scrollCarousel = function (trackId, direction) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const card = track.querySelector('.obra-card-panoramic');
+      const step = card ? card.offsetWidth + 24 : 360;
+      track.scrollBy({
+        left: direction * step,
+        behavior: 'smooth'
+      });
+    };
+
+    window.filterCarteleraSubgroup = function (plazaKey) {
+      const groups = {
+        'carlospaz': document.getElementById('subgroup-carlospaz'),
+        'sanfrancisco': document.getElementById('subgroup-sanfrancisco'),
+        'gira': document.getElementById('subgroup-gira')
+      };
+
+      if (plazaKey === 'todas') {
+        Object.values(groups).forEach(g => { if (g) g.style.display = 'flex'; });
+      } else {
+        Object.entries(groups).forEach(([key, elem]) => {
+          if (!elem) return;
+          elem.style.display = (key === plazaKey) ? 'flex' : 'none';
+        });
+      }
+
+      const cartelera = document.getElementById('cartelera');
+      if (cartelera) {
+        cartelera.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    // ==========================================================================
+    // 4. RENDERIZADO DE TEATROS Y SALAS (SECCIÓN 5)
+    // ==========================================================================
+    function renderTheaters() {
+      const container = document.getElementById('theatersGridContainer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      THEATERS_DATA.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'theater-card-item';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `Ver detalles de ${t.name}`);
+        card.onclick = () => openTheaterModal(t.id);
+        card.onkeydown = (e) => { if (e.key === 'Enter') openTheaterModal(t.id); };
+
+        card.innerHTML = `
+          <img src="${t.image}" alt="${t.name}" class="theater-img" loading="lazy">
+          <div class="theater-overlay-caption">
+            <h3 class="theater-name">${t.name}</h3>
+            <span class="theater-city">${t.city}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ==========================================================================
+    // 5. RENDERIZADO DE ARTÍCULOS DE OPINIÓN (SECCIÓN 6)
+    // ==========================================================================
+    function renderOpinionArticles() {
+      const list = document.getElementById('opinionListContainer');
+      if (!list) return;
+      list.innerHTML = '';
+
+      OPINION_ARTICLES.forEach(art => {
+        const item = document.createElement('li');
+        item.className = 'opinion-item-row';
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
+        item.onclick = () => openArticleModal(art.id);
+        item.onkeydown = (e) => { if (e.key === 'Enter') openArticleModal(art.id); };
+
+        item.innerHTML = `
+          <span class="opinion-item-title">${art.title}</span>
+          <span class="opinion-item-meta">${art.date}</span>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    // ==========================================================================
+    // 6. GESTIÓN DE MODALES ACCESIBLES (<dialog>)
+    // ==========================================================================
+
+    // Modal Obra + Info
+    const playInfoDialog = document.getElementById('playInfoDialog');
+    let currentActivePlayKey = 'andrea-del-boca';
+
+    window.openPlayDetails = function (playKey) {
+      const data = PLAYS_DATA[playKey];
+      if (!data) return;
+      currentActivePlayKey = playKey;
+
+      document.getElementById('dialogPlayBadge').textContent = data.badge;
+      document.getElementById('dialogPosterImg').src = data.image;
+      document.getElementById('dialogPosterImg').alt = data.title;
+      document.getElementById('dialogPlayTitle').textContent = data.title;
+      document.getElementById('dialogSubtitle').textContent = data.subtitle;
+      document.getElementById('dialogGenre').textContent = data.genre;
+      document.getElementById('dialogDuration').textContent = data.duration;
+      document.getElementById('dialogSynopsis').textContent = data.synopsis;
+      document.getElementById('dialogDirector').textContent = data.director;
+      document.getElementById('dialogCast').textContent = data.cast;
+      document.getElementById('dialogProduction').textContent = data.production;
+      document.getElementById('dialogVenueSchedule').textContent = data.venueSchedule;
+      document.getElementById('dialogTicketsNotice').textContent = data.ticketsNotice;
+
+      const waLink = document.getElementById('dialogWaLink');
+      waLink.href = `https://wa.me/5493564000000?text=${encodeURIComponent(data.whatsappMsg)}`;
+
+      playInfoDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closePlayDetails = function () {
+      playInfoDialog.close();
+      document.body.style.overflow = '';
+    };
+
+    window.dialogProceedToPlatea = function () {
+      const data = PLAYS_DATA[currentActivePlayKey];
+      window.closePlayDetails();
+      window.openPlateaModal(data.title, data.venueKey);
+    };
+
+    playInfoDialog.addEventListener('click', (e) => {
+      const rect = playInfoDialog.getBoundingClientRect();
+      if (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right) {
+        window.closePlayDetails();
+      }
+    });
+
+    playInfoDialog.addEventListener('cancel', () => {
+      document.body.style.overflow = '';
+    });
+
+    // Modal Platea VIP
+    const plateaModalDialog = document.getElementById('plateaModalDialog');
+    let currentPlateaPlay = '';
+
+    window.openPlateaModal = function (playTitle, venue) {
+      currentPlateaPlay = playTitle;
+      document.getElementById('plateaModalTitle').textContent = playTitle;
+      document.getElementById('modalVenueName').textContent = venue;
+      plateaModalDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closePlateaModal = function () {
+      plateaModalDialog.close();
+      document.body.style.overflow = '';
+    };
+
+    window.proceedToPlateaVIP = function () {
+      let targetUrl = 'https://plateavip.com.ar/';
+      if (currentPlateaPlay && currentPlateaPlay !== 'Cartelera General' && currentPlateaPlay !== 'Plataforma General') {
+        let cleanQuery = currentPlateaPlay.toLowerCase().trim();
+        cleanQuery = cleanQuery.replace(/\s*\([^)]*\)/g, '').trim();
+        cleanQuery = cleanQuery
+          .replace(/[áàäâ]/g, 'a')
+          .replace(/[éèëê]/g, 'e')
+          .replace(/[íìïî]/g, 'i')
+          .replace(/[óòöô]/g, 'o')
+          .replace(/[úùüû]/g, 'u');
+        const encoded = encodeURIComponent(cleanQuery).replace(/%20/g, '+');
+        targetUrl = 'https://plateavip.com.ar/?buscar=' + encoded;
+      }
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      window.closePlateaModal();
+    };
+
+    plateaModalDialog.addEventListener('click', (e) => {
+      const rect = plateaModalDialog.getBoundingClientRect();
+      if (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right) {
+        window.closePlateaModal();
+      }
+    });
+
+    plateaModalDialog.addEventListener('cancel', () => {
+      document.body.style.overflow = '';
+    });
+
+    // Modal Artículo de Opinión
+    const articleModalDialog = document.getElementById('articleModalDialog');
+
+    window.openArticleModal = function (articleId) {
+      const art = OPINION_ARTICLES.find(a => a.id === articleId) || OPINION_ARTICLES[0];
+      document.getElementById('articleModalDate').textContent = art.date;
+      document.getElementById('articleModalTitle').textContent = art.title;
+      document.getElementById('articleModalAuthor').textContent = art.author;
+      document.getElementById('articleModalBody').innerHTML = `
+        <p style="font-weight: 600; color: #FFFFFF; font-size: 1.05rem;">${art.excerpt}</p>
+        <p>${art.fullText}</p>
+      `;
+      articleModalDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeArticleModal = function () {
+      articleModalDialog.close();
+      document.body.style.overflow = '';
+    };
+
+    articleModalDialog.addEventListener('click', (e) => {
+      const rect = articleModalDialog.getBoundingClientRect();
+      if (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right) {
+        window.closeArticleModal();
+      }
+    });
+
+    articleModalDialog.addEventListener('cancel', () => {
+      document.body.style.overflow = '';
+    });
+
+    window.openAllArticlesModal = function () {
+      openArticleModal(OPINION_ARTICLES[0].id);
+    };
+
+    // Modal Teatro
+    const theaterModalDialog = document.getElementById('theaterModalDialog');
+
+    window.openTheaterModal = function (theaterId) {
+      const t = THEATERS_DATA.find(item => item.id === theaterId) || THEATERS_DATA[0];
+      document.getElementById('theaterModalName').textContent = t.name;
+      document.getElementById('theaterModalCity').textContent = t.city.toUpperCase();
+      document.getElementById('theaterModalAddress').textContent = `📍 ${t.address}`;
+      document.getElementById('theaterModalCapacity').textContent = t.capacity;
+      document.getElementById('theaterModalFeatures').textContent = t.features;
+      document.getElementById('theaterModalImg').src = t.image;
+      document.getElementById('theaterModalImg').alt = t.name;
+
+      theaterModalDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeTheaterModal = function () {
+      theaterModalDialog.close();
+      document.body.style.overflow = '';
+    };
+
+    theaterModalDialog.addEventListener('click', (e) => {
+      const rect = theaterModalDialog.getBoundingClientRect();
+      if (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right) {
+        window.closeTheaterModal();
+      }
+    });
+
+    theaterModalDialog.addEventListener('cancel', () => {
+      document.body.style.overflow = '';
+    });
+
+    // Modal Genérico (Enlaces / Comunidad / Institucional)
+    const infoGenericDialog = document.getElementById('infoGenericDialog');
+
+    window.openLinkModal = function (title, description) {
+      document.getElementById('genericModalBadge').textContent = 'INFORMACIÓN DE SERVICIO';
+      document.getElementById('genericModalTitle').textContent = title;
+      document.getElementById('genericModalBody').textContent = description;
+      infoGenericDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.openCommunityModal = function () {
+      document.getElementById('genericModalBadge').textContent = 'COMUNIDAD DE ESPECTADORES';
+      document.getElementById('genericModalTitle').textContent = 'Comunidad Teatral Adrián Vocos';
+      document.getElementById('genericModalBody').textContent = 'Unite a nuestra comunidad en WhatsApp para recibir avisos de preventas prioritarias en Platea VIP, descuentos de boletería 2x1, pases para ensayos generales con elencos estelares y encuentros de debate teatral.';
+      infoGenericDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.openInstitutionalModal = function () {
+      document.getElementById('genericModalBadge').textContent = 'TRAYECTORIA INSTITUCIONAL';
+      document.getElementById('genericModalTitle').textContent = 'Adrián Vocos Producciones';
+      document.getElementById('genericModalBody').textContent = 'Empresa teatral fundada por el director, productor y docente teatral Adrián Vocos. Con sede en San Francisco, Córdoba, y temporadas nacionales consagradas en Villa Carlos Paz, la compañía gestiona su propia sala teatral independiente, produce espectáculos en plazas oficiales de todo el país y coordina el Estudio de Formación Actoral más activo del este cordobés.';
+      infoGenericDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeGenericModal = function () {
+      infoGenericDialog.close();
+      document.body.style.overflow = '';
+    };
+
+    infoGenericDialog.addEventListener('click', (e) => {
+      const rect = infoGenericDialog.getBoundingClientRect();
+      if (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right) {
+        window.closeGenericModal();
+      }
+    });
+
+    infoGenericDialog.addEventListener('cancel', () => {
+      document.body.style.overflow = '';
+    });
+
+    // 6. Modal de Formación Actoral (El Semillero de Actores)
+    const formationModalDialog = document.getElementById('formationModalDialog');
+
+    window.openFormationModal = function () {
+      if (!formationModalDialog) return;
+      formationModalDialog.showModal();
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeFormationModal = function () {
+      if (!formationModalDialog) return;
+      formationModalDialog.close();
+      document.body.style.overflow = '';
+    };
+
+    if (formationModalDialog) {
+      formationModalDialog.addEventListener('click', (e) => {
+        const rect = formationModalDialog.getBoundingClientRect();
+        if (e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right) {
+          window.closeFormationModal();
+        }
+      });
+
+      formationModalDialog.addEventListener('cancel', () => {
+        document.body.style.overflow = '';
+      });
+    }
+
+    // ==========================================================================
+    // NAVBAR MODERNO: BLUR AL SCROLL, SCROLLSPY Y MENÚ RESPONSIVE
+    // ==========================================================================
+    const siteHeader = document.querySelector('.site-header');
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mainNav = document.getElementById('mainNav');
+    const navLinks = document.querySelectorAll('.nav-btn-link');
+
+    // 1. Efecto Blur y Cabecera Compacta al hacer Scroll Down
+    let scrollTicking = false;
+    function updateHeaderOnScroll() {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          if (window.scrollY > 20) {
+            siteHeader.classList.add('is-scrolled');
+          } else {
+            siteHeader.classList.remove('is-scrolled');
+          }
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }
+    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+    updateHeaderOnScroll();
+
+    // 2. Menú Responsive (Mobile Drawer / Toggle)
+    function toggleMobileMenu(forceState) {
+      if (!mainNav || !mobileMenuToggle) return;
+      const isOpen = forceState !== undefined ? forceState : !mainNav.classList.contains('is-open');
+      mainNav.classList.toggle('is-open', isOpen);
+      mobileMenuToggle.classList.toggle('is-active', isOpen);
+      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    }
+
+    if (mobileMenuToggle && mainNav) {
+      mobileMenuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileMenu();
+      });
+
+      // Cerrar menú al hacer clic en un enlace de navegación
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 1080) {
+            toggleMobileMenu(false);
+          }
+        });
+      });
+
+      // Cerrar al hacer clic fuera del menú (Light Dismiss)
+      document.addEventListener('click', (e) => {
+        if (mainNav.classList.contains('is-open') && !siteHeader.contains(e.target)) {
+          toggleMobileMenu(false);
+        }
+      });
+
+      // Cerrar con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
+          toggleMobileMenu(false);
+          mobileMenuToggle.focus();
+        }
+      });
+    }
+
+    // 3. Scrollspy Automático con IntersectionObserver
+    const navSectionMap = {
+      'destacadas': 'destacadas',
+      'cartelera': 'cartelera',
+      'destacados': 'cartelera', // La sección destacados pertenece al bloque cartelera
+      'teatros': 'teatros',
+      'opinion': 'opinion',
+      'institucional': 'institucional'
+    };
+
+    function setActiveLink(activeId) {
+      const targetNavId = navSectionMap[activeId] || activeId;
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        const isCurrent = href === `#${targetNavId}`;
+        link.classList.toggle('active', isCurrent);
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    // Configuración del IntersectionObserver para detectar secciones en el viewport
+    const trackedSectionIds = Object.keys(navSectionMap);
+    const trackedSections = trackedSectionIds
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    // Asegurar tabindex="-1" según recomendaciones de accesibilidad de Modern Web Guidance
+    trackedSections.forEach(sec => {
+      if (!sec.hasAttribute('tabindex')) {
+        sec.setAttribute('tabindex', '-1');
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observerOptions = {
+        root: null,
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: 0
+      };
+
+      const scrollSpyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        });
+      }, observerOptions);
+
+      trackedSections.forEach(sec => scrollSpyObserver.observe(sec));
+    }
+
+    // Activar 'destacadas' por defecto si el usuario se encuentra al inicio
+    if (window.scrollY < 200) {
+      setActiveLink('destacadas');
+    }
+
+    // ==========================================================================
+    // INICIALIZACIÓN GENERAL
+    // ==========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeroSlider();
+      renderTheaters();
+      renderOpinionArticles();
+    });
+  </script>
+</body>
+
+</html>
